@@ -3,7 +3,142 @@
   "activeVersion": null,
   "activeVersionId": null,
   "connections": {
-    "When clicking ‘Execute workflow’": {
+    "Qualidade de Vida - d": {
+      "main": [
+        [
+          {
+            "node": "Obtém os dados_novo4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Obtém os dados_novo4": {
+      "main": [
+        [
+          {
+            "node": "Insere na survey_quality_of_life_d1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Busca email da MSR",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Busca registro de envio8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca registro de envio8": {
+      "main": [
+        [
+          {
+            "node": "Encontrou?8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrou?8": {
+      "main": [
+        [
+          {
+            "node": "Atualiza status8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a ticket": {
+      "main": [
+        [
+          {
+            "node": "Adiciona comentário interno4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca email da MSR": {
+      "main": [
+        [
+          {
+            "node": "Create a ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Qualidade de Vida - d90": {
+      "main": [
+        [
+          {
+            "node": "Obtém os dados_novo1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Adiciona comentário interno1": {
+      "main": [
+        []
+      ]
+    },
+    "Obtém os dados_novo1": {
+      "main": [
+        [
+          {
+            "node": "Insere na survey_quality_of_life_d",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Busca email da MSR1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Busca registro de envio1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca registro de envio1": {
+      "main": [
+        [
+          {
+            "node": "Encontrou?1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encontrou?1": {
+      "main": [
+        [
+          {
+            "node": "Atualiza status1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Busca email da MSR1": {
       "main": [
         [
           {
@@ -15,50 +150,1129 @@
       ]
     }
   },
-  "createdAt": "2026-03-02T21:07:13.328Z",
+  "createdAt": "2026-12-03T15:08:49.673Z",
   "description": null,
-  "id": "CDu6gUSi9y5agzKF",
+  "id": "jkjMm4eK0tsq7ODL",
   "isArchived": false,
   "meta": null,
   "name": "My workflow 9",
   "nodes": [
     {
-      "parameters": {},
-      "type": "n8n-nodes-base.manualTrigger",
+      "parameters": {
+        "content": "### Instrumental de Qualidade de Vida - d0",
+        "height": 80,
+        "width": 356.8337467037675
+      },
+      "id": "760cffee-b67f-476b-9b5a-291e197986f9",
+      "name": "Sticky Note11",
+      "type": "n8n-nodes-base.stickyNote",
       "typeVersion": 1,
       "position": [
-        0,
-        0
-      ],
-      "id": "e93f17e3-a6c5-4108-9286-5cc66ed5bb7c",
-      "name": "When clicking ‘Execute workflow’"
+        -48,
+        -32
+      ]
     },
     {
       "parameters": {
-        "method": "POST",
-        "url": "https://atendimento.mapadoacolhimento.org/handle-request",
+        "httpMethod": "POST",
+        "path": "survey-quality-of-life-d0",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "87d9625c-672b-4f94-a4b2-3ecb674ed32f",
+      "name": "Qualidade de Vida - d",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        96
+      ],
+      "webhookId": "3c6ca341-4d8b-4799-9b05-e87b3992bf5b",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BhcubpnINJanuVaZ",
+          "name": "Tally"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "id": "={{ $json.id }}",
+        "updateFields": {
+          "internalNote": "={{ (() => {\n  const r = $('Obtém os dados_novo4').first().json;\n  const f = v => (Array.isArray(v) ? v.join('; ') : v) || 'Não respondido';\n\n  return [\n    '<b>Instrumental de Qualidade de Vida - d0</b>',\n    '<b>Qualidade de vida:</b> ' + f(r.quality_of_life),\n    '<b>Segurança:</b> ' + f(r.security),\n    '<b>Situações de controle:</b> ' + f(r.controlling_situations),\n    '<b>Percepção de si mesma:</b> ' + f(r.self_esteem),\n    '<b>Sintomas físicos:</b> ' + f(r.physical_symptoms),\n    '<b>Sintomas emocionais:</b> ' + f(r.emotional_symptoms),\n    '<b>Lidar com os impactos da violência:</b> ' + f(r.handle_violence_impact)\n  ].join('<br><br>');\n})() }}"
+        }
+      },
+      "id": "6f0c9ea0-7ec8-428e-aa0f-a6f8517c0965",
+      "name": "Adiciona comentário interno4",
+      "type": "n8n-nodes-base.zendesk",
+      "typeVersion": 1,
+      "position": [
+        832,
+        176
+      ],
+      "credentials": {
+        "zendeskApi": {
+          "id": "MYAFeR51noxrxEC7",
+          "name": "Zendesk account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "survey",
+          "mode": "list",
+          "cachedResultName": "survey"
+        },
+        "table": {
+          "__rl": true,
+          "value": "survey_quality_of_life_d0",
+          "mode": "list",
+          "cachedResultName": "survey_quality_of_life_d0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "msr_id": "={{ $json.msr_id }}",
+            "quality_of_life": "={{ $json.quality_of_life }}",
+            "security": "={{ $json.security }}",
+            "controlling_situations": "={{ $json.controlling_situations }}",
+            "self_esteem": "={{ $json.self_esteem }}",
+            "handle_violence_impact": "={{ $json.handle_violence_impact }}",
+            "emotional_symptoms": "={{ $json.emotional_symptoms}}",
+            "physical_symptoms": "={{ $json.physical_symptoms}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "answer_id",
+              "displayName": "answer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "msr_id",
+              "displayName": "msr_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quality_of_life",
+              "displayName": "quality_of_life",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "security",
+              "displayName": "security",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "controlling_situations",
+              "displayName": "controlling_situations",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "self_esteem",
+              "displayName": "self_esteem",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "feelings",
+              "displayName": "feelings",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "handle_violence_impact",
+              "displayName": "handle_violence_impact",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "emotional_symptoms",
+              "displayName": "emotional_symptoms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "physical_symptoms",
+              "displayName": "physical_symptoms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        -32
+      ],
+      "id": "32632a49-7715-45b4-bd17-ddefd41b054f",
+      "name": "Insere na survey_quality_of_life_d1",
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function getHiddenFieldValue(item, fieldLabel){\n  return item.json.body.data.fields.find(\n    (element) => element.label === fieldLabel\n  ).value;\n}\n\nfunction getUniqueAnswer(item, fieldLabel){\n  const field = item.json.body.data.fields.find(\n    (element) => element.type === 'MULTIPLE_CHOICE' && element.label === fieldLabel\n  );\n\n  if(!field.value) return null\n  \n  const answer = field.options.find(\n    (element) => element.id == field.value\n  ).text;\n\n  return answer\n}\n\nfunction getArrayAnswer(item, fieldLabel){\n  const field = item.json.body.data.fields.find(\n    (element) => element.type === 'MULTIPLE_CHOICE' && element.label === fieldLabel\n  );\n\n  const valuesArray = field.value\n\n  if(!valuesArray) return null\n\n  const answersArray = valuesArray.map((value) => {\n    const answer = field.options.find(\n      (element) => element.id == value\n    ).text;\n\n    return answer\n    \n  })\n\n  return answersArray\n}\n\n\noutput = []\nfor (const item of $input.all()) {\n  const msrId = getHiddenFieldValue(item, \"msr_id\")\n  const msrFirstName = getHiddenFieldValue(item, \"msr_first_name\")\n  const qualityOfLife = getUniqueAnswer(item, \"qualidade_de_vida\")\n  const security = getUniqueAnswer(item, \"seguranca\")\n  const controllingSituations = getArrayAnswer(item, \"situacoes_controle\")\n  const selfEsteem = getUniqueAnswer(item, \"percepcao_si_mesma\")\n  const physical_symptoms = getArrayAnswer(item, \"sintomas_fisicos\")\n  const emotional_symptoms = getArrayAnswer(item, \"sintomas_emocionais\")\n  const handleViolenceImpact = getUniqueAnswer(item, \"lidar_impactos_da_violencia\")\n\n\n  output.push(\n    {\n      msr_id: msrId,\n      msr_first_name: msrFirstName,\n      quality_of_life: qualityOfLife,\n      security: security,\n      controlling_situations: controllingSituations,\n      self_esteem: selfEsteem,\n      handle_violence_impact: handleViolenceImpact,\n      physical_symptoms: physical_symptoms,\n      emotional_symptoms: emotional_symptoms\n    }\n  )\n}\n\nreturn output;"
+      },
+      "id": "ce9f85a7-6e21-482c-bf54-eb9882ad18de",
+      "name": "Obtém os dados_novo4",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        176,
+        96
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * \nFROM survey.msr_instrumental_record \nWHERE \n msr_id = {{ $json.msr_id }} \n and instrumental_type = 'quality_of_life_d0' \n and status = 'sent'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        480,
+        400
+      ],
+      "id": "2f124b0f-5c94-4ebd-93f5-8773ab958133",
+      "name": "Busca registro de envio8",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45f63a02-f6e2-4278-bfde-da9e864cfb6d",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        656,
+        400
+      ],
+      "id": "276f878d-265b-40ab-b095-ce03e56bd757",
+      "name": "Encontrou?8"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE survey.msr_instrumental_record\nSET status = 'answered', answered_at = '{{ $now }}', updated_at = '{{ $now }}' WHERE msr_instrumental_record_id = {{ $json.msr_instrumental_record_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        864,
+        384
+      ],
+      "id": "08c2f3aa-ee4f-4c9c-aeee-bb97fc8570e2",
+      "name": "Atualiza status8",
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Ticket de acompanhamento dos instrumentais de Qualidade de Vida",
+        "jsonParameters": true,
+        "additionalFieldsJson": "={{ JSON.stringify({\n  subject: '[Instrumental] Qualidade de Vida',\n  requester: { name: $json.first_name || $json.email, email: $json.email },\n  comment: { body: 'Ticket dos instrumentais de Qualidade de Vida.', public: false }\n} ) }}"
+      },
+      "type": "n8n-nodes-base.zendesk",
+      "typeVersion": 1,
+      "position": [
+        656,
+        176
+      ],
+      "id": "5eea50b6-972c-4066-a8a4-19bf58d1f231",
+      "name": "Create a ticket",
+      "credentials": {
+        "zendeskApi": {
+          "id": "MYAFeR51noxrxEC7",
+          "name": "Zendesk account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT email, first_name\nFROM pii_sec.msr_pii\nWHERE msr_id = {{ $json.msr_id }};",
+        "options": {}
+      },
+      "id": "f7dd3c23-afa0-4bfe-b52a-b659157762d8",
+      "name": "Busca email da MSR",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        480,
+        176
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "### Instrumental de Qualidade de Vida - d90",
+        "height": 80,
+        "width": 356.8337467037675
+      },
+      "id": "dc3b267a-d756-48db-86fd-da230f724277",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -48,
+        624
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "survey-quality-of-life-d90",
+        "authentication": "headerAuth",
+        "options": {}
+      },
+      "id": "662b1d7a-02d6-434f-b359-8152384a26c6",
+      "name": "Qualidade de Vida - d90",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -48,
+        736
+      ],
+      "webhookId": "461e96cc-e20e-43c6-baea-fcf5a5117a60",
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "BhcubpnINJanuVaZ",
+          "name": "Tally"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "id": "={{ $json.id }}",
+        "updateFields": {
+          "internalNote": "=A MSR preencheu o <a href=\"https://app.hex.tech/b5ca4b0e-47ba-4dee-a2be-6acac72f7305/app/13034fe3-c927-42b2-abd8-eebf0c8c3b13/latest?_msr_email=%22{{ $json.email }}%22\">Instrumental de Qualidade de Vida - 90 dias</a>"
+        }
+      },
+      "id": "7bac0046-c17e-4c0c-b33b-db578d489543",
+      "name": "Adiciona comentário interno1",
+      "type": "n8n-nodes-base.zendesk",
+      "typeVersion": 1,
+      "position": [
+        1312,
+        912
+      ],
+      "credentials": {
+        "zendeskApi": {
+          "id": "MYAFeR51noxrxEC7",
+          "name": "Zendesk account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "schema": {
+          "__rl": true,
+          "value": "survey",
+          "mode": "list",
+          "cachedResultName": "survey"
+        },
+        "table": {
+          "__rl": true,
+          "value": "survey_quality_of_life_d90",
+          "mode": "list",
+          "cachedResultName": "survey_quality_of_life_d90"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "msr_id": "={{ $json.msr_id }}",
+            "quality_of_life": "={{ $json.quality_of_life }}",
+            "security": "={{ $json.security }}",
+            "controlling_situations": "={{ $json.controlling_situations }}",
+            "self_esteem": "={{ $json.self_esteem }}",
+            "handle_violence_impact": "={{ $json.handle_violence_impact }}",
+            "emotional_symptoms": "={{ $json.emotional_symptoms}}",
+            "physical_symptoms": "={{ $json.physical_symptoms}}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "answer_id",
+              "displayName": "answer_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "msr_id",
+              "displayName": "msr_id",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "quality_of_life",
+              "displayName": "quality_of_life",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "security",
+              "displayName": "security",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "controlling_situations",
+              "displayName": "controlling_situations",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "self_esteem",
+              "displayName": "self_esteem",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "feelings",
+              "displayName": "feelings",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "handle_violence_impact",
+              "displayName": "handle_violence_impact",
+              "required": true,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "created_at",
+              "displayName": "created_at",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "dateTime",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "emotional_symptoms",
+              "displayName": "emotional_symptoms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "physical_symptoms",
+              "displayName": "physical_symptoms",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        432,
+        688
+      ],
+      "id": "3d6c58e7-3b43-4ab9-98e1-a9912249f1e4",
+      "name": "Insere na survey_quality_of_life_d",
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "function getHiddenFieldValue(item, fieldLabel){\n  return item.json.body.data.fields.find(\n    (element) => element.label === fieldLabel\n  ).value;\n}\n\nfunction getUniqueAnswer(item, fieldLabel){\n  const field = item.json.body.data.fields.find(\n    (element) => element.type === 'MULTIPLE_CHOICE' && element.label === fieldLabel\n  );\n\n  if(!field.value) return null\n  \n  const answer = field.options.find(\n    (element) => element.id == field.value\n  ).text;\n\n  return answer\n}\n\nfunction getArrayAnswer(item, fieldLabel){\n  const field = item.json.body.data.fields.find(\n    (element) => element.type === 'MULTIPLE_CHOICE' && element.label === fieldLabel\n  );\n\n  const valuesArray = field.value\n\n  if(!valuesArray) return null\n\n  const answersArray = valuesArray.map((value) => {\n    const answer = field.options.find(\n      (element) => element.id == value\n    ).text;\n\n    return answer\n    \n  })\n\n  return answersArray\n}\n\n\noutput = []\nfor (const item of $input.all()) {\n  const msrId = getHiddenFieldValue(item, \"msr_id\")\n  const msrFirstName = getHiddenFieldValue(item, \"msr_first_name\")\n  const qualityOfLife = getUniqueAnswer(item, \"qualidade_de_vida\")\n  const security = getUniqueAnswer(item, \"seguranca\")\n  const controllingSituations = getArrayAnswer(item, \"situacoes_controle\")\n  const selfEsteem = getUniqueAnswer(item, \"percepcao_si_mesma\")\n  const physical_symptoms = getArrayAnswer(item, \"sintomas_fisicos\")\n  const emotional_symptoms = getArrayAnswer(item, \"sintomas_emocionais\")\n  const handleViolenceImpact = getUniqueAnswer(item, \"lidar_impactos_da_violencia\")\n\n\n  output.push(\n    {\n      msr_id: msrId,\n      msr_first_name: msrFirstName,\n      quality_of_life: qualityOfLife,\n      security: security,\n      controlling_situations: controllingSituations,\n      self_esteem: selfEsteem,\n      handle_violence_impact: handleViolenceImpact,\n      physical_symptoms: physical_symptoms,\n      emotional_symptoms: emotional_symptoms\n    }\n  )\n}\n\nreturn output;"
+      },
+      "id": "cd043fb2-0893-4bc3-a573-f890cb35baee",
+      "name": "Obtém os dados_novo1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        144,
+        736
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT * \nFROM survey.msr_instrumental_record \nWHERE \n  msr_id = {{ $json.msr_id }} \n  and instrumental_type = 'quality_of_life_d90' \n  and status = 'sent'",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        432,
+        1168
+      ],
+      "id": "46410197-bbd1-47d8-8826-54753202b4f2",
+      "name": "Busca registro de envio1",
+      "alwaysOutputData": true,
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "45f63a02-f6e2-4278-bfde-da9e864cfb6d",
+              "leftValue": "={{ $json }}",
+              "rightValue": "",
+              "operator": {
+                "type": "object",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        624,
+        1168
+      ],
+      "id": "cd04b3ad-60f2-4293-a490-f980e0f33249",
+      "name": "Encontrou?1"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE survey.msr_instrumental_record\nSET status = 'answered', answered_at = '{{ $now }}', updated_at = '{{ $now }}' WHERE msr_instrumental_record_id = {{ $json.msr_instrumental_record_id }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.6,
+      "position": [
+        848,
+        1152
+      ],
+      "id": "e82f652b-721c-499d-8338-13f1c540e452",
+      "name": "Atualiza status1",
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT email, first_name\nFROM pii_sec.msr_pii\nWHERE msr_id = {{ $json.msr_id }};",
+        "options": {}
+      },
+      "id": "1d27d3d1-89a5-4d2a-b4c9-04db5444fb79",
+      "name": "Busca email da MSR1",
+      "type": "n8n-nodes-base.postgres",
+      "typeVersion": 2.5,
+      "position": [
+        432,
+        912
+      ],
+      "credentials": {
+        "postgres": {
+          "id": "lveNjRL3anzREWd8",
+          "name": "[STG] Mapa"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://mapadoacolhimento.zendesk.com/api/v2/users/search",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "=query = email:{{ $json.email }}",
         "options": {}
       },
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.3,
       "position": [
-        208,
-        0
+        640,
+        912
       ],
-      "id": "37155a97-c495-4d71-88b5-2eb798aae589",
-      "name": "HTTP Request"
+      "id": "d9d1b7bb-2d5c-4f14-a5d2-226338904ebc",
+      "name": "HTTP Request",
+      "credentials": {
+        "zendeskApi": {
+          "id": "MYAFeR51noxrxEC7",
+          "name": "Zendesk account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://mapadoacolhimento.zendesk.com/api/v2/users/{{ $json.users[0].id }}/tickets/requested",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "zendeskApi",
+        "sendQuery": true,
+        "specifyQuery": "json",
+        "jsonQuery": "=query = email:{{ $json.email }}",
+        "options": {
+          "pagination": {
+            "pagination": {
+              "paginationMode": "responseContainsNextURL",
+              "nextURL": "={{ $response.body.next_page }}",
+              "paginationCompleteWhen": "={{ !$response.body.next_page }}"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        848,
+        912
+      ],
+      "id": "7ee42c8a-49f0-4c2b-9df2-76b8d4908701",
+      "name": "HTTP Request1",
+      "credentials": {
+        "zendeskApi": {
+          "id": "MYAFeR51noxrxEC7",
+          "name": "Zendesk account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const ticket = $input.all()\n  .flatMap(i => i.json.tickets ?? [])\n  .filter(t => t.subject === '[Instrumental] Qualidade de Vida' && t.status !== 'closed')\n  .sort((a, b) => b.id - a.id)[0];\n\nreturn [{ json: {\n  id: ticket?.id ?? null,\n  user_id: $('Busca usuária').first().json.users[0].id\n} }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        912
+      ],
+      "id": "c88777ea-38a6-4847-89e9-55e09eaf2a85",
+      "name": "Filtra pelo assunto"
     }
   ],
-  "pinData": {},
+  "pinData": {
+    "Qualidade de Vida - d90": [
+      {
+        "json": {
+          "headers": {
+            "host": "mapadoacolhimento.app.n8n.cloud",
+            "user-agent": "Tally Webhooks",
+            "content-length": "7223",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, br",
+            "authorization": "uoqQUEpq&&C5$AL22k3PWN4j3dMd&&",
+            "baggage": "sentry-environment=production,sentry-release=99fd5e1633001c5b540d5c63db35385225a205f8,sentry-public_key=6af4b6673f1648edaa8fef3f2ca43405,sentry-trace_id=c98907c64fb8e3ee3e797b7019db74d0,sentry-org_id=407628,sentry-sampled=false,sentry-sample_rand=0.8274254745051309,sentry-sample_rate=0",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "34.96.62.21",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "BE",
+            "cf-ray": "9e474fffae55aa26-LHR",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "sentry-trace": "c98907c64fb8e3ee3e797b7019db74d0-781cd9407e41c8e0-0",
+            "x-forwarded-for": "34.96.62.21, 172.64.192.200",
+            "x-forwarded-host": "mapadoacolhimento.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-3-78ddd45589-dkw6m",
+            "x-is-trusted": "yes",
+            "x-real-ip": "34.96.62.21"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "eventId": "1b56e85e-13a7-4083-8bba-de819c0ea54b",
+            "eventType": "FORM_RESPONSE",
+            "createdAt": "2026-03-30T13:03:06.107Z",
+            "data": {
+              "responseId": "yXPQOrx",
+              "submissionId": "yXPQOrx",
+              "respondentId": "2EJPaje",
+              "formId": "m6r4GP",
+              "formName": "[MSR] Instrumental de Qualidade de Vida - dia 90",
+              "createdAt": "2026-03-30T13:03:06.000Z",
+              "fields": [
+                {
+                  "key": "question_xjD2ad_3a7d3f63-f219-4c18-87d4-b7cda09700b4",
+                  "label": "msr_first_name",
+                  "type": "HIDDEN_FIELDS",
+                  "value": "Marcela"
+                },
+                {
+                  "key": "question_xjD2ad_2995625c-67af-41aa-898f-eb29823392ca",
+                  "label": "msr_id",
+                  "type": "HIDDEN_FIELDS",
+                  "value": "44816527782676"
+                },
+                {
+                  "key": "question_RdoR54",
+                  "label": "qualidade_de_vida",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "0096042e-5037-45bd-8296-21349b4c2dc6"
+                  ],
+                  "options": [
+                    {
+                      "id": "8da01c42-bd93-45a9-9ad2-af668c550e2b",
+                      "text": "Muito ruim"
+                    },
+                    {
+                      "id": "0096042e-5037-45bd-8296-21349b4c2dc6",
+                      "text": "Ruim"
+                    },
+                    {
+                      "id": "169f4016-ac7a-4516-b4fc-48f89b718de1",
+                      "text": "Mediana"
+                    },
+                    {
+                      "id": "f373b52f-cb9f-473c-9c06-010bb93f9862",
+                      "text": "Boa"
+                    },
+                    {
+                      "id": "4a6be3b1-43d5-4433-86f8-b2ca636a5555",
+                      "text": "Muito Boa"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_oDRoMO",
+                  "label": "seguranca",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "a56d3100-ed29-4829-b888-44bb732cee38"
+                  ],
+                  "options": [
+                    {
+                      "id": "2b207d25-7c07-4ef3-b144-137b44e6fed9",
+                      "text": "Nada segura"
+                    },
+                    {
+                      "id": "a56d3100-ed29-4829-b888-44bb732cee38",
+                      "text": "Muito pouco segura"
+                    },
+                    {
+                      "id": "eece1786-b21a-411d-969c-f1fac9ca7f33",
+                      "text": "Medianamente segura"
+                    },
+                    {
+                      "id": "f0a3e174-bdf1-4e68-96dc-1769fe814753",
+                      "text": "Bastante segura"
+                    },
+                    {
+                      "id": "3a39f8a1-c099-4b8d-9d5d-6cbb30699748",
+                      "text": "Extremamente segura"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_QAql91",
+                  "label": "situacoes_controle",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "7fa4b291-90bb-44a5-aedb-212041f823aa",
+                    "073e966c-7d0c-4df0-93c1-655852b1cb24"
+                  ],
+                  "options": [
+                    {
+                      "id": "4d2876e6-4173-492c-b3b0-69aa7b3254e2",
+                      "text": "Me sinto controlada em meus acessos a recursos financeiros essenciais, como salários, contas bancárias, ou investimentos"
+                    },
+                    {
+                      "id": "7fa4b291-90bb-44a5-aedb-212041f823aa",
+                      "text": "Me sinto controlada na forma como interajo com as pessoas no meu ambiente de trabalho, estudo ou demais círculos sociais"
+                    },
+                    {
+                      "id": "4393da88-8e17-4c90-95eb-a8599d5a252f",
+                      "text": "Me sinto afastada de trabalho ou estudos"
+                    },
+                    {
+                      "id": "073e966c-7d0c-4df0-93c1-655852b1cb24",
+                      "text": "Me sinto afastada de familiares ou amigos"
+                    },
+                    {
+                      "id": "3ec2df21-eb9d-4148-9bf8-a84084d82cca",
+                      "text": "Me sinto controlada/impedida de realizar atos de cidadania, como votar, me candidatar a cargos eletivos ou ocupar posições de influência"
+                    },
+                    {
+                      "id": "5417b0a6-de5c-44a9-952a-3ade4fb83d85",
+                      "text": "Vivencio alguma situação de violência no espaço religioso"
+                    },
+                    {
+                      "id": "a888db12-0b1d-4566-a785-5f4a6d7688d4",
+                      "text": "Não me vejo inserida em nenhuma situação de controle neste momento"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_OlXL5Y",
+                  "label": "percepcao_si_mesma",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "b82cf5ff-9ff2-45df-8282-da08beed4ec1"
+                  ],
+                  "options": [
+                    {
+                      "id": "b82cf5ff-9ff2-45df-8282-da08beed4ec1",
+                      "text": "Muito ruim"
+                    },
+                    {
+                      "id": "b1d93480-dec1-4dc6-aab9-d2fb4da11ecf",
+                      "text": "Ruim"
+                    },
+                    {
+                      "id": "56db4110-988b-464b-b787-7a438153cfff",
+                      "text": "Mediana"
+                    },
+                    {
+                      "id": "7f7c4e04-acea-4b65-9c77-0d51a135d9e1",
+                      "text": "Boa"
+                    },
+                    {
+                      "id": "1c9b6b3e-039e-4741-9b62-0461441d69c0",
+                      "text": "Muito boa"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_9dYj0X",
+                  "label": "sintomas_fisicos",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "dbc68464-602d-4d84-9557-1894c4fec21a",
+                    "9533ca23-7f46-4d0b-bdc1-71d31895b65e",
+                    "1d419808-14f5-4adf-9a5a-d2b7972ffed0"
+                  ],
+                  "options": [
+                    {
+                      "id": "f0424dbb-229a-4dea-8403-59f5b3c3d523",
+                      "text": "Dores ou lesões físicas"
+                    },
+                    {
+                      "id": "dbc68464-602d-4d84-9557-1894c4fec21a",
+                      "text": "Dores de cabeça frequentes"
+                    },
+                    {
+                      "id": "2f918c0d-7988-4a31-bf9f-ef14b905e322",
+                      "text": "Distúrbios gastrointestinais (ex: dores abdominais, náuseas, dores e ardência no estômago, diarreia)"
+                    },
+                    {
+                      "id": "1167bb0e-f8a6-4a3f-bd2a-9bec208af49b",
+                      "text": "Alterações no sono (ex: insônia, sono excessivo)"
+                    },
+                    {
+                      "id": "9533ca23-7f46-4d0b-bdc1-71d31895b65e",
+                      "text": "Alterações no apetite (ex: perda ou ganho de peso)"
+                    },
+                    {
+                      "id": "1a5eaf23-7ee8-438f-b3b2-4a0fc15be6ba",
+                      "text": "Lesões ou doenças de pele"
+                    },
+                    {
+                      "id": "a2057d25-7700-4fa2-8c98-202c15b3fb49",
+                      "text": "Alterações hormonais"
+                    },
+                    {
+                      "id": "8f0c3aed-4463-48ac-98f5-408b4bf869d9",
+                      "text": "Pressão alta"
+                    },
+                    {
+                      "id": "1d419808-14f5-4adf-9a5a-d2b7972ffed0",
+                      "text": "Queda de cabelo"
+                    },
+                    {
+                      "id": "f8a18895-f325-47ee-a80d-fa4e37aa6b80",
+                      "text": "Alterações da visão"
+                    },
+                    {
+                      "id": "f719e7ed-5bb2-4b54-adad-08231da0638f",
+                      "text": "Fadiga ou cansaço constante"
+                    },
+                    {
+                      "id": "9bd2774f-a0a2-48f9-95ac-0610c4af70d8",
+                      "text": "Infecções Sexualmente Transmissíveis (ISTs)"
+                    },
+                    {
+                      "id": "c19509f7-d9c2-48f4-93a6-926d2256dc95",
+                      "text": "Infecção urinária"
+                    },
+                    {
+                      "id": "0b0e86ac-4a5e-4cc3-83ad-b1eb6cb4e734",
+                      "text": "Desmaios e/ou tonturas"
+                    },
+                    {
+                      "id": "2327eb02-ad07-4abd-916b-dafc59c7ba03",
+                      "text": "Fraturas e/ou hematomas"
+                    },
+                    {
+                      "id": "c00b4c7b-608a-41c3-af37-bff5dbbe96c0",
+                      "text": "Sangramentos"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_eBGWOQ",
+                  "label": "sintomas_emocionais",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "09279dab-1f8e-4412-b948-f876c765ed17",
+                    "00f1517f-423f-434c-963d-5df8bd5bc6fc"
+                  ],
+                  "options": [
+                    {
+                      "id": "eb20933a-cad8-414e-9580-e91cdadf970a",
+                      "text": "Ansiedade ou crises de pânico"
+                    },
+                    {
+                      "id": "d461510a-01d7-429a-b1c9-b6ca0bfb2323",
+                      "text": "Tristeza profunda ou depressão"
+                    },
+                    {
+                      "id": "8fe08219-cd1e-4a8b-8674-9c110614c1c4",
+                      "text": "Crises de choro"
+                    },
+                    {
+                      "id": "9e09064b-44f9-48a2-8bbc-62153216d53b",
+                      "text": "Pouco interesse ou pouco prazer em fazer as coisas"
+                    },
+                    {
+                      "id": "1ca8ae18-514d-4fba-98a2-dcc0ffda3c0f",
+                      "text": "Constante preocupação e falta de autonomia sobre a própria vida"
+                    },
+                    {
+                      "id": "09279dab-1f8e-4412-b948-f876c765ed17",
+                      "text": "Desenvolveu  alguma  fobia  ou  medo  específico  (altura,  animais, pessoas, sangue)?"
+                    },
+                    {
+                      "id": "940cf1b9-bea7-4b8b-be96-52272f8eeb46",
+                      "text": "Tremores ao relembrar dos fatos"
+                    },
+                    {
+                      "id": "8233c93d-6a3e-4c9e-b81c-8187df904fea",
+                      "text": "Dependência afetiva/emocional"
+                    },
+                    {
+                      "id": "4a960e57-9b28-464f-9e74-e5f71e622607",
+                      "text": "Baixa autoestima"
+                    },
+                    {
+                      "id": "816dc95d-5e5c-474a-8628-50f5b856492f",
+                      "text": "Sentimentos de culpa ou vergonha"
+                    },
+                    {
+                      "id": "00f1517f-423f-434c-963d-5df8bd5bc6fc",
+                      "text": "Dificuldade de concentração"
+                    },
+                    {
+                      "id": "0bd75192-0e46-4790-9e03-f6b512d6f5a3",
+                      "text": "Irritabilidade ou mudanças de humor"
+                    },
+                    {
+                      "id": "fbfe8f82-4ed5-4601-8b42-4bf24088f4f9",
+                      "text": "Pensamentos negativos sobre si mesma"
+                    },
+                    {
+                      "id": "4e085636-dc60-4779-a5b4-f3c850750708",
+                      "text": "Pensamentos sobre tirar a própria vida"
+                    },
+                    {
+                      "id": "caa4749b-a2b3-4d85-b0c3-34bae9ba9636",
+                      "text": "Iniciou ou aumentou o uso de álcool e/ou outras substâncias"
+                    }
+                  ]
+                },
+                {
+                  "key": "question_PD9l5B",
+                  "label": "lidar_impactos_da_violencia",
+                  "type": "MULTIPLE_CHOICE",
+                  "value": [
+                    "6921971d-fd8d-45c6-b0c7-6bdca7df6209"
+                  ],
+                  "options": [
+                    {
+                      "id": "614da1b2-c345-4c26-baa2-3a35d51a182d",
+                      "text": "Ainda não me sinto capaz de lidar com os impactos da violência nem de lidar com os desafios do dia a dia"
+                    },
+                    {
+                      "id": "6921971d-fd8d-45c6-b0c7-6bdca7df6209",
+                      "text": "Tenho conseguido lidar melhor com os impactos da violência e com os desafios do dia a dia, mas ainda é muito difícil"
+                    },
+                    {
+                      "id": "1b5021c7-95ba-4771-953d-61d808f06ce1",
+                      "text": "Tem sido cada vez mais fácil/possível lidar com os impactos da violência e com os desafios do dia a dia"
+                    },
+                    {
+                      "id": "febd3d31-44a7-413f-92f7-a7237f8f933c",
+                      "text": "Me sinto totalmente capaz de lidar com os impactos da violência com os desafios do dia a dia de forma segura, sem muitas dificuldades"
+                    }
+                  ]
+                }
+              ]
+            }
+          },
+          "webhookUrl": "https://mapadoacolhimento.app.n8n.cloud/webhook/survey-quality-of-life-d90",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
   "settings": {
     "executionOrder": "v1"
   },
   "shared": [
     {
-      "updatedAt": "2026-03-02T21:07:13.333Z",
-      "createdAt": "2026-03-02T21:07:13.333Z",
+      "updatedAt": "2026-12-03T15:08:49.685Z",
+      "createdAt": "2026-12-03T15:08:49.685Z",
       "role": "workflow:owner",
-      "workflowId": "CDu6gUSi9y5agzKF",
+      "workflowId": "jkjMm4eK0tsq7ODL",
       "projectId": "rfgBK87HsySgxYKT",
       "project": {
         "updatedAt": "2024-11-15T08:07:36.637Z",
@@ -75,7 +1289,7 @@
             "userId": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
             "projectId": "rfgBK87HsySgxYKT",
             "user": {
-              "updatedAt": "2026-03-02T12:11:05.000Z",
+              "updatedAt": "2026-12-03T14:02:24.000Z",
               "createdAt": "2024-01-09T22:21:28.810Z",
               "id": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
               "email": "dev@mapa.org.br",
@@ -89,13 +1303,13 @@
                 "userActivatedAt": 1731658062996,
                 "npsSurvey": {
                   "responded": true,
-                  "lastShownAt": 1766005013760
+                  "lastShownAt": 1783345971287
                 },
                 "easyAIWorkflowOnboarded": true
               },
               "disabled": false,
               "mfaEnabled": false,
-              "lastActiveAt": "2026-03-02",
+              "lastActiveAt": "2026-12-03",
               "isPending": false
             }
           }
@@ -106,7 +1320,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-03-02T21:07:13.328Z",
-  "versionCounter": 1,
-  "versionId": "3bb7171a-9d51-4067-a0bd-eeefd67aa916"
+  "updatedAt": "2026-12-03T20:07:58.715Z",
+  "versionCounter": 4,
+  "versionId": "956eab8b-d71d-41f2-a58b-2089f56af7d9"
 }
