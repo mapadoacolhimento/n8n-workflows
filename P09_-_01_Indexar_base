@@ -24,13 +24,70 @@
           }
         ]
       ]
+    },
+    "Fatiar por seção": {
+      "main": [
+        [
+          {
+            "node": "Montar pedido de embeddings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar pedido de embeddings": {
+      "main": [
+        [
+          {
+            "node": "Gerar embeddings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gerar embeddings": {
+      "main": [
+        [
+          {
+            "node": "Juntar vetores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Juntar vetores": {
+      "main": [
+        [
+          {
+            "node": "Gravar índice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamado pelo orquestrador": {
+      "main": [
+        [
+          {
+            "node": "Documentos da base",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "createdAt": "2026-12-17T21:40:34.199Z",
   "description": null,
   "id": "fIpzLOWSrNqu1WW4",
   "isArchived": false,
-  "meta": null,
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
   "name": "P09 - 01 Indexar base",
   "nodes": [
     {
@@ -40,7 +97,7 @@
       "type": "n8n-nodes-base.manualTrigger",
       "typeVersion": 1,
       "position": [
-        -256,
+        -352,
         112
       ]
     },
@@ -53,8 +110,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        0,
-        0
+        -176,
+        112
       ]
     },
     {
@@ -64,11 +121,254 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        208,
-        0
+        144,
+        112
       ],
       "id": "d16077f7-34a5-4f06-a9d2-a96285c4960d",
       "name": "Fatiar por seção"
+    },
+    {
+      "parameters": {
+        "content": "## P09 · 01 Indexar base\nPrepara o índice do copiloto de objeções: gera os embeddings (Gemini) e grava na tabela p09_indice.\nRodar antes do workflow de consulta, e de novo se o texto dos documentos mudar.",
+        "height": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -720,
+        -304
+      ],
+      "typeVersion": 1,
+      "id": "585d4516-4bd1-42e1-8ace-0d43d7a78e06",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### 1. Entrada\n10 documentos da base (9 vigentes + 1 substituído de 2024).",
+        "height": 112
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -320,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "5c720408-5188-436f-9ed8-455158048011",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### 2. Regras em código\n- Lê o cabeçalho de cada documento.\n- Descarta o que não é status \"vigente\"\n- Corta por seção \"##\": 1 ficha = 1 assunto.",
+        "height": 176,
+        "width": 256
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        64,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "b71398ba-ef3b-440a-a12a-d18656269433",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "jsCode": "const MODELO = 'gemini-embedding-2';\nconst DIMENSOES = 768;\n\nconst trechos = $input.all().map(i => i.json);\nconst requests = trechos.map(t => ({\n  model: `models/${MODELO}`,\n  content: { parts: [{ text: `title: ${t.titulo} > ${t.secao} | text: ${t.texto}` }] },\n  outputDimensionality: DIMENSOES,\n}));\n\nreturn [{ json: { requests, trechos } }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        464,
+        112
+      ],
+      "id": "7614678b-0af0-493e-b3f5-7cfd12e580bc",
+      "name": "Montar pedido de embeddings"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-2:batchEmbedContents",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googlePalmApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ requests: $json.requests }) }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        672,
+        112
+      ],
+      "id": "20fe113a-8fb2-4034-92e5-e80e8c48de86",
+      "name": "Gerar embeddings",
+      "retryOnFail": true,
+      "waitBetweenTries": 5000,
+      "credentials": {
+        "googlePalmApi": {
+          "id": "5PJMxyMSVBXfDdGI",
+          "name": "Gemini (P09)"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const trechos = $('Montar pedido de embeddings').first().json.trechos;\nconst embeddings = $input.first().json.embeddings || [];\n\nif (embeddings.length !== trechos.length) {\n  throw new Error(`Esperava ${trechos.length} embeddings e vieram ${embeddings.length}`);\n}\n\nreturn trechos.map((t, i) => {\n  const v = embeddings[i].values || [];\n  if (v.length !== 768) throw new Error(`Vetor de ${t.id} tem ${v.length} números, esperado 768`);\n  return { json: {\n    chave: `${t.id}|${t.secao}`,\n    doc_id: t.id, titulo: t.titulo, secao: t.secao, status: t.status, arquivo: t.arquivo,\n    texto: t.texto,\n    vetor: JSON.stringify(v.map(x => Math.round(x * 1e6) / 1e6)),\n  }};\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        880,
+        112
+      ],
+      "id": "2dc4c3c7-5f2c-4589-a20d-27b5c8891676",
+      "name": "Juntar vetores"
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "2n3Nq7SIIOH8J3Br",
+          "mode": "list",
+          "cachedResultName": "p09_indice",
+          "cachedResultUrl": "/projects/JuYVHMNJ1ucDYamK/datatables/2n3Nq7SIIOH8J3Br"
+        },
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "chave",
+              "keyValue": "={{ $json.chave }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "chave",
+              "displayName": "chave",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "doc_id",
+              "displayName": "doc_id",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "titulo",
+              "displayName": "titulo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "secao",
+              "displayName": "secao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "status",
+              "displayName": "status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "arquivo",
+              "displayName": "arquivo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "texto",
+              "displayName": "texto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "vetor",
+              "displayName": "vetor",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        1088,
+        112
+      ],
+      "id": "42cbb55d-25e9-45f7-90fc-cd4b2bcba35c",
+      "name": "Gravar índice"
+    },
+    {
+      "parameters": {
+        "content": "### 3. Índice vetorial\nCada ficha vira um vetor.\nO índice fica na Data table p09_indice e não some se o n8n reiniciar.\nA consulta usa o mesmo modelo e dimensões.",
+        "height": 112,
+        "width": 704
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        480,
+        -96
+      ],
+      "typeVersion": 1,
+      "id": "74a7fcc9-66c7-4a83-b377-562111c8be42",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -352,
+        336
+      ],
+      "id": "c3a28651-fa54-4a70-ab50-27a026850941",
+      "name": "Chamado pelo orquestrador"
     }
   ],
   "pinData": {},
@@ -100,7 +400,7 @@
             "userId": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
             "projectId": "JuYVHMNJ1ucDYamK",
             "user": {
-              "updatedAt": "2026-12-17T13:07:49.000Z",
+              "updatedAt": "2026-12-18T13:49:36.000Z",
               "createdAt": "2024-01-09T22:21:28.810Z",
               "id": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
               "email": "dev@mapa.org.br",
@@ -120,7 +420,7 @@
               },
               "disabled": false,
               "mfaEnabled": false,
-              "lastActiveAt": "2026-12-17",
+              "lastActiveAt": "2026-12-18",
               "isPending": false
             }
           }
@@ -131,7 +431,7 @@
   "staticData": null,
   "tags": [],
   "triggerCount": 0,
-  "updatedAt": "2026-12-17T22:35:10.887Z",
-  "versionCounter": 4,
-  "versionId": "3ee20c5f-bccb-4377-94be-83d7d8ab4577"
+  "updatedAt": "2026-12-18T19:55:06.049Z",
+  "versionCounter": 9,
+  "versionId": "26f2cdab-4dfe-4bad-9156-2eadca5b1b5c"
 }
