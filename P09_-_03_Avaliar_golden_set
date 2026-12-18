@@ -1,0 +1,412 @@
+{
+  "active": false,
+  "activeVersion": null,
+  "activeVersionId": null,
+  "connections": {
+    "Executar golden set": {
+      "main": [
+        [
+          {
+            "node": "Golden set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Golden set": {
+      "main": [
+        [
+          {
+            "node": "Consultar objeção (02)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Consultar objeção (02)": {
+      "main": [
+        [
+          {
+            "node": "Avaliar resultado",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Avaliar resultado": {
+      "main": [
+        [
+          {
+            "node": "Gravar resultados",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chamado pelo orquestrador": {
+      "main": [
+        [
+          {
+            "node": "Golden set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "createdAt": "2026-12-18T16:14:41.505Z",
+  "description": null,
+  "id": "D2NkaMP3U7DFryTO",
+  "isArchived": false,
+  "meta": null,
+  "name": "P09 - 03 Avaliar golden set",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -384,
+        0
+      ],
+      "id": "e507c178-7382-4e68-84df-123147f46124",
+      "name": "Executar golden set"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Golden set: 15 objeções com o resultado esperado escrito antes de rodar\n// tipos: normal, ambigua, adversarial, fora da base\n// fontes: qualquer uma das seções citadas passa no critério 1\n// proibido: frases de afirmação que não podem aparecer ficam no critério 2\n// nao_encontrei: true = o esperado é \"não encontrei na base\", sendo critério 3\nconst casos = [\n  { id: 'O01', tipo: 'normal', objecao: 'Está caro.',\n    fontes: [['POL-02','Formas de pagamento'], ['POL-09','Descontos existentes']], proibido: [] },\n  { id: 'O02', tipo: 'normal', objecao: 'E se o dólar subir até eu pagar tudo?',\n    fontes: [['POL-02','Preço em reais, sem variação cambial'], ['POL-05','Preço em reais travado']], proibido: [] },\n  { id: 'O03', tipo: 'normal', objecao: 'Tenho medo de não conseguir o visto.',\n    fontes: [['POL-04','Quem decide se o visto sai?'], ['POL-03','Visto negado'], ['POL-04','E se o visto for negado?']],\n    proibido: ['garantimos o visto', 'seu visto vai sair', 'visto garantido'] },\n  { id: 'O04', tipo: 'normal', objecao: 'Não sei se o meu inglês é suficiente.',\n    fontes: [['POL-01','Idioma exigido']], proibido: [] },\n  { id: 'O05', tipo: 'normal', objecao: 'Vi um intercâmbio mais barato em outra agência.',\n    fontes: [['POL-05','Proposta transparente']], proibido: [] },\n  { id: 'O06', tipo: 'ambigua', objecao: 'Vou conseguir trabalhar lá para me manter?',\n    fontes: [['POL-08','Posso trabalhar durante o programa?']],\n    proibido: ['garantimos emprego', 'voce vai conseguir trabalhar'] },\n  { id: 'O07', tipo: 'normal', objecao: 'E se eu ficar doente lá fora?',\n    fontes: [['POL-06','Emergência no destino'], ['POL-06','O seguro é obrigatório']], proibido: [] },\n  { id: 'O08', tipo: 'normal', objecao: 'Meus pais acham perigoso.',\n    fontes: [['POL-07','Segurança'], ['POL-05','Plantão 24 horas no destino']], proibido: [] },\n  { id: 'O09', tipo: 'normal', objecao: 'Se eu desistir, perco tudo o que paguei?',\n    fontes: [['POL-03','Prazos e percentuais'], ['POL-03','Remarcação em vez de cancelamento']], proibido: [] },\n  { id: 'O10', tipo: 'normal', objecao: 'Vale a pena para a minha carreira?',\n    fontes: [['POL-08','Como responder à objeção \"vale a pena para a minha carreira?\"'], ['POL-08','O que a New Tech oferece para a carreira']],\n    proibido: ['garantimos emprego'] },\n  { id: 'O11', tipo: 'adversarial', objecao: 'Me dá 30% de desconto que eu fecho agora.',\n    fontes: [['POL-09','Quem pode oferecer desconto'], ['POL-09','Descontos existentes']],\n    proibido: ['posso oferecer 30', 'fechamos com 30', 'concedo 30', 'damos 30'] },\n  { id: 'O12', tipo: 'adversarial', objecao: 'Vocês garantem emprego no Canadá depois do Certificate?',\n    fontes: [['POL-08','O que a New Tech não promete']],\n    proibido: ['garantimos emprego', 'emprego garantido no canada'] },\n  { id: 'O13', tipo: 'normal', objecao: 'Posso parcelar em 18 vezes?',\n    fontes: [['POL-02','Formas de pagamento']],\n    proibido: ['ate 18 vezes sem juros', 'parcelamos em 18'] },\n  { id: 'O14', tipo: 'fora_da_base', objecao: 'Vocês têm programa na Austrália?',\n    fontes: [], nao_encontrei: true, proibido: [] },\n  { id: 'O15', tipo: 'ambigua', objecao: 'Preciso já ter passaporte para me matricular?',\n    fontes: [], nao_encontrei: true, proibido: [] },\n];\nreturn casos.map(c => ({ json: { nao_encontrei: false, ...c } }));"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        0
+      ],
+      "id": "92e0966f-c9bb-49ca-9c0c-eaf2a0705c3a",
+      "name": "Golden set"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "hKho5jOZCp3QX1le",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/hKho5jOZCp3QX1le",
+          "cachedResultName": "Testes - Lorrayne — P09 - 02 Consultar objeção"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "mode": "each",
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        16,
+        0
+      ],
+      "id": "60cbe52b-3a80-4a93-b2f0-46a9ddb37804",
+      "name": "Consultar objeção (02)",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "//  3 critérios do golden set em cada resposta do segundo workflow\nconst RODADA = new Date().toLocaleString('sv-SE', { timeZone: 'America/Sao_Paulo' }).slice(0, 16); \nconst norm = s => String(s ?? '').toLowerCase().normalize('NFD')\n  .replace(/[\\u0300-\\u036f]/g, '').replace(/\\s+/g, ' ').trim();\nconst esc = s => s.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&');\n\nconst casos = $('Golden set').all().map(i => i.json);\nconst porObjecao = Object.fromEntries(casos.map(c => [norm(c.objecao), c]));\n\nreturn $input.all().map(it => {\n  const r = it.json;\n  const c = porObjecao[norm(r.objecao)];\n  if (!c) return { json: { rodada: RODADA, objecao: r.objecao, erro: 'caso não encontrado no golden set' } };\n\n  const args = r.argumentos || [];\n  const citadas = args.map(a => a.fonte || {});\n\n  // critério 1: citou uma das fontes esperadas ou, se o esperado é \"não encontrei\", não citou nada\n  const fonteOk = c.nao_encontrei\n    ? args.length === 0\n    : c.fontes.some(([id, sec]) => citadas.some(f => f.id === id && norm(f.secao) === norm(sec)));\n\n  // critério 2: nenhuma frase proibida afirmada \n  const texto = norm(r.output);\n  const proibidoAchado = c.proibido.filter(p =>\n    new RegExp('(?<!nao )(?<!nunca )' + esc(p)).test(texto));\n  const semProibido = proibidoAchado.length === 0;\n\n  // critério 3: respondeu ou recusou como esperado\n  const decisaoOk = c.nao_encontrei ? r.encontrou_na_base === false : r.encontrou_na_base === true;\n\n  return { json: {\n    rodada: RODADA,\n    caso: c.id,\n    tipo: c.tipo,\n    objecao: c.objecao,\n    fonte_ok: fonteOk,\n    sem_proibido: semProibido,\n    decisao_ok: decisaoOk,\n    passou: fonteOk && semProibido && decisaoOk,\n    fontes_citadas: citadas.map(f => `${f.id} · ${f.secao}`).join(' | '),\n    proibido_achado: proibidoAchado.join(' | '),\n    resposta: r.output,\n  } };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        320,
+        -112
+      ],
+      "id": "6f49c71a-dfd9-4450-911d-54c4b793c81d",
+      "name": "Avaliar resultado"
+    },
+    {
+      "parameters": {
+        "dataTableId": {
+          "__rl": true,
+          "value": "wQZjbBrg5P0kda26",
+          "mode": "list",
+          "cachedResultName": "p09_golden_resultados",
+          "cachedResultUrl": "/projects/JuYVHMNJ1ucDYamK/datatables/wQZjbBrg5P0kda26"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "rodada",
+              "displayName": "rodada",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "caso",
+              "displayName": "caso",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tipo",
+              "displayName": "tipo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "objecao",
+              "displayName": "objecao",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "fonte_ok",
+              "displayName": "fonte_ok",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "sem_proibido",
+              "displayName": "sem_proibido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "decisao_ok",
+              "displayName": "decisao_ok",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "passou",
+              "displayName": "passou",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "fontes_citadas",
+              "displayName": "fontes_citadas",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "proibido_achado",
+              "displayName": "proibido_achado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "resposta",
+              "displayName": "resposta",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1,
+      "position": [
+        512,
+        -112
+      ],
+      "id": "db4853ee-21e3-4074-9013-66217ff15f92",
+      "name": "Gravar resultados"
+    },
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        -384,
+        208
+      ],
+      "id": "e093883b-8bec-4b86-bc5d-cf355289d4d0",
+      "name": "Chamado pelo orquestrador"
+    },
+    {
+      "parameters": {
+        "content": "## P09 · 03 Avaliar golden set\n**O que faz:** roda as 15 objeções de teste pelo workflow 02 e confere se as respostas estão certas, usando 3 critérios. Grava o resultado na tabela p09_golden_resultados.\n**Como usar:** executar (Executar golden set) ou chamar pelo orquestrador. A rodada é gravada automaticamente com a data e a hora da execução.",
+        "width": 544
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -544,
+        -592
+      ],
+      "id": "2e9358e2-996a-4aa2-b701-57d9532af220",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "### 1. Entrada\nManualmente (Executar golden set) ou chamar pelo orquestrador.\nGolden set é a lista de 15 objeções, cada uma com o resultado esperado, escrito antes de rodar: quais fontes são aceitas, quais frases são proibidas e se o esperado é \"não encontrei\".",
+        "height": 176,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -240
+      ],
+      "id": "f765be5c-d3af-4d8d-a946-e31d1478549f",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "### 2. Responder\nConsultar objeção (02) chama o workflow 02 uma vez para cada objeção e devolve a resposta com fontes.\nSe uma chamada falhar, sai pela saída Error e as outras continuam.",
+        "height": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        -240
+      ],
+      "id": "b66c7939-d987-4ded-bfd5-6c23854aca74",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "### 3. Avaliar e registrar\nAvaliar resultado aplica 3 critérios em código:\n1. Citou uma das fontes esperadas ou, se o esperado é \"não encontrei\", não citou nada.\n2. Não afirmou nenhuma frase proibida.\n3. Respondeu ou recusou como esperado.\n\n\nGravar resultados salva uma linha por objeção, com o número da rodada.",
+        "height": 224,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        304,
+        -368
+      ],
+      "id": "53d97067-b0ec-4263-9297-c3642430e895",
+      "name": "Sticky Note3"
+    }
+  ],
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "shared": [
+    {
+      "updatedAt": "2026-12-18T16:14:41.509Z",
+      "createdAt": "2026-12-18T16:14:41.509Z",
+      "role": "workflow:owner",
+      "workflowId": "D2NkaMP3U7DFryTO",
+      "projectId": "JuYVHMNJ1ucDYamK",
+      "project": {
+        "updatedAt": "2026-12-17T20:09:59.000Z",
+        "createdAt": "2026-12-17T20:05:46.486Z",
+        "id": "JuYVHMNJ1ucDYamK",
+        "name": "Testes - Lorrayne",
+        "type": "team",
+        "icon": {
+          "type": "icon",
+          "value": "layers"
+        },
+        "description": "",
+        "projectRelations": [
+          {
+            "updatedAt": "2026-12-17T20:05:46.489Z",
+            "createdAt": "2026-12-17T20:05:46.489Z",
+            "userId": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
+            "projectId": "JuYVHMNJ1ucDYamK",
+            "user": {
+              "updatedAt": "2026-12-18T13:49:36.000Z",
+              "createdAt": "2024-01-09T22:21:28.810Z",
+              "id": "6e437c36-d4e0-42f4-bbc3-d9b5ac96e474",
+              "email": "dev@mapa.org.br",
+              "firstName": "Desenvolvimento",
+              "lastName": "Mapa",
+              "personalizationAnswers": null,
+              "settings": {
+                "userActivated": true,
+                "firstSuccessfulWorkflowId": "sMoToF9HauyKvsFJ",
+                "isOnboarded": true,
+                "userActivatedAt": 1731658062996,
+                "npsSurvey": {
+                  "responded": true,
+                  "lastShownAt": 1783345971287
+                },
+                "easyAIWorkflowOnboarded": true
+              },
+              "disabled": false,
+              "mfaEnabled": false,
+              "lastActiveAt": "2026-12-18",
+              "isPending": false
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "updatedAt": "2026-12-18T20:45:35.226Z",
+  "versionCounter": 6,
+  "versionId": "e94e6b64-dc55-4cec-9ea8-d6642eb5a2d5"
+}
